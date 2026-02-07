@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Valentine's Day, Jen!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #1a0808;
+  background-image: radial-gradient(ellipse at 50% 40%, #3d0c0c 0%, #1a0808 70%);
+  font-family: 'Montserrat', sans-serif;
+  color: #f8e8ee;
+}
+
+/* Vignette */
+.vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Particle container — keeps DOM clean, blocks no clicks */
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════
+   CARD OVERLAY
+   ══════════════════════════════════ */
+#cardOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #3d0c0c 0%, #1a0808 70%);
+  cursor: pointer;
+  transition: opacity 0.6s ease;
+}
+
+#cardOverlay.opening {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-envelope {
+  width: min(420px, 85vw);
+  aspect-ratio: 3 / 4;
+  position: relative;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #fefafc 0%, #fde8ef 60%, #f8c8dc 100%);
+  border-radius: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.4),
+    0 0 30px rgba(248,200,220,0.15),
+    inset 0 0 0 4px rgba(192,57,43,0.08);
+  overflow: hidden;
+  animation: cardPulse 3s ease-in-out infinite;
+}
+
+@keyframes cardPulse {
+  0%, 100% { box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(248,200,220,0.15), inset 0 0 0 4px rgba(192,57,43,0.08); }
+  50%      { box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 50px rgba(248,200,220,0.3), inset 0 0 0 4px rgba(192,57,43,0.08); }
+}
+
+.card-inner::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1.5px solid rgba(192,57,43,0.12);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.to-jen {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.5rem, 10vw, 5rem);
+  color: #c0392b;
+  text-shadow: 2px 2px 4px rgba(92,26,26,0.12);
+  z-index: 2;
+  margin-bottom: 12px;
+}
+
+.title-divider {
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4a574, transparent);
+  margin-bottom: 20px;
+}
+
+.seal {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #e74c3c 0%, #a93226 60%, #7b241c 100%);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35), inset 0 1px 3px rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #fde8ef;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.seal::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px dashed rgba(139,26,26,0.3);
+}
+
+.open-hint {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.7rem, 2vw, 0.82rem);
+  color: #5c1a1a;
+  opacity: 0.55;
+  letter-spacing: 2px;
+  text-transform: lowercase;
+  animation: hintPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.55; transform: translateY(0); }
+  50%      { opacity: 0.35; transform: translateY(-4px); }
+}
+
+.rose { position: absolute; opacity: 0.8; }
+.rose-tl { top: 16px; left: 16px; width: 80px; height: 80px; }
+.rose-br { bottom: 16px; right: 16px; width: 80px; height: 80px; transform: rotate(180deg); }
+
+.card-deco {
+  position: absolute;
+  color: #f8c8dc;
+  opacity: 0.35;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════
+   SLIDESHOW
+   ══════════════════════════════════ */
+#slideshow {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.15s;
+  cursor: pointer;
+}
+
+#slideshow.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slide-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 3vh, 28px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.slide-content.fade-out {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.photo-wrap {
+  padding: 6px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 16px;
+  box-shadow:
+    0 15px 50px rgba(0,0,0,0.35),
+    0 0 25px rgba(192,57,43,0.12);
+  position: relative;
+}
+
+.photo-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 17px;
+  border: 1.5px solid rgba(192,57,43,0.15);
+  pointer-events: none;
+}
+
+.photo-wrap img {
+  display: block;
+  width: min(480px, 75vw);
+  height: min(52vh, 420px);
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.poem-line {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 3.2vw, 1.45rem);
+  color: #f8e8ee;
+  text-align: center;
+  line-height: 1.6;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  max-width: 550px;
+  z-index: 2;
+}
+
+.poem-line.valentine-line {
+  font-family: 'Great Vibes', cursive;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  color: #e74c3c;
+  text-shadow: 0 0 30px rgba(231,76,60,0.35), 0 2px 20px rgba(0,0,0,0.4);
+}
+
+.finale-wrap { text-align: center; }
+
+.finale-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 10vw, 5rem);
+  color: #c0392b;
+  text-shadow: 0 0 40px rgba(192,57,43,0.3), 2px 4px 8px rgba(0,0,0,0.3);
+  margin-bottom: 12px;
+}
+
+.finale-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: #f8c8dc;
+  opacity: 0.7;
+}
+
+.progress-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: clamp(16px, 3vh, 28px);
+  z-index: 2;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(248,200,220,0.3);
+  background: transparent;
+  transition: all 0.35s ease;
+}
+
+.dot.active {
+  background: #f8c8dc;
+  border-color: #f8c8dc;
+  box-shadow: 0 0 8px rgba(248,200,220,0.5);
+  transform: scale(1.25);
+}
+
+.dot.past {
+  background: rgba(248,200,220,0.35);
+  border-color: rgba(248,200,220,0.35);
+}
+
+.nav-hint {
+  position: fixed;
+  bottom: clamp(14px, 3vh, 24px);
+  font-weight: 300;
+  font-size: 0.72rem;
+  color: rgba(248,200,220,0.35);
+  letter-spacing: 1.5px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.slide-counter {
+  position: fixed;
+  top: clamp(14px, 3vh, 20px);
+  right: clamp(14px, 3vw, 24px);
+  font-weight: 300;
+  font-size: 0.72rem;
+  color: rgba(248,200,220,0.3);
+  letter-spacing: 1px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════
+   PARTICLES
+   ══════════════════════════════════ */
+.heart-particle {
+  position: absolute;
+  bottom: -30px;
+  opacity: 0;
+  animation: heartFloat linear forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes heartFloat {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  8%   { opacity: var(--h-op, 0.4); }
+  50%  { transform: translateY(-55vh) translateX(var(--h-sw, 20px)) rotate(180deg); }
+  92%  { opacity: var(--h-op, 0.4); }
+  100% { transform: translateY(-115vh) translateX(0) rotate(360deg); opacity: 0; }
+}
+
+.petal-particle {
+  position: absolute;
+  top: -20px;
+  border-radius: 50% 0 50% 50%;
+  opacity: 0;
+  animation: petalDrift linear forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes petalDrift {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  8%   { opacity: 0.5; }
+  50%  { transform: translateY(55vh) translateX(var(--p-sw, -30px)) rotate(360deg); }
+  92%  { opacity: 0.5; }
+  100% { transform: translateY(115vh) translateX(var(--p-sw2, 15px)) rotate(720deg); opacity: 0; }
+}
+
+.sparkle-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #f8c8dc;
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkle linear forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50%      { opacity: 0.6; transform: scale(1); }
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  #particles { display: none; }
+  .card-inner { animation: none; }
+  .open-hint { animation: none; }
+  #cardOverlay { transition: opacity 0.01s; }
+  .slide-content { transition: none; }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+  .photo-wrap img { width: 88vw; height: min(42vh, 320px); }
+  .photo-wrap { padding: 4px; border-radius: 12px; }
+  .photo-wrap img { border-radius: 10px; }
+  .progress-bar { gap: 6px; }
+  .dot { width: 6px; height: 6px; }
+  .rose-tl, .rose-br { width: 60px; height: 60px; }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .photo-wrap img { width: 70vw; height: min(48vh, 380px); }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .photo-wrap img { width: min(500px, 60vw); height: min(54vh, 440px); }
+}
+
+@media (min-width: 1201px) {
+  .photo-wrap img { width: 500px; height: min(55vh, 460px); }
+}
+
+@media (max-width: 480px) and (min-height: 750px) {
+  .photo-wrap img { height: min(48vh, 380px); }
+}
+</style>
+</head>
+<body>
+
+<div class="vignette"></div>
+<div id="particles"></div>
+
+<!-- ─── CARD OVERLAY ─── -->
+<div id="cardOverlay">
+  <div class="card-envelope" id="cardEnvelope">
+    <div class="card-inner">
+      <svg class="rose rose-tl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8,92 Q22,65 20,45 Q18,25 35,16" fill="none" stroke="#3a7d44" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="14" cy="70" rx="8" ry="4" fill="#4a9e55" transform="rotate(-30 14 70)"/>
+        <ellipse cx="24" cy="48" rx="7" ry="3.5" fill="#4a9e55" transform="rotate(25 24 48)"/>
+        <circle cx="38" cy="14" r="11" fill="#e74c3c" opacity="0.9"/>
+        <ellipse cx="32" cy="18" rx="9" ry="7" fill="#c0392b" transform="rotate(-20 32 18)"/>
+        <ellipse cx="44" cy="18" rx="9" ry="7" fill="#c0392b" transform="rotate(20 44 18)"/>
+        <ellipse cx="38" cy="10" rx="7" ry="5" fill="#e74c3c"/>
+        <circle cx="38" cy="14" r="4.5" fill="#a93226"/>
+        <circle cx="36" cy="12" r="1.8" fill="#f1948a" opacity="0.5"/>
+      </svg>
+      <svg class="rose rose-br" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8,92 Q22,65 20,45 Q18,25 35,16" fill="none" stroke="#3a7d44" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="14" cy="70" rx="8" ry="4" fill="#4a9e55" transform="rotate(-30 14 70)"/>
+        <ellipse cx="24" cy="48" rx="7" ry="3.5" fill="#4a9e55" transform="rotate(25 24 48)"/>
+        <circle cx="38" cy="14" r="11" fill="#e74c3c" opacity="0.9"/>
+        <ellipse cx="32" cy="18" rx="9" ry="7" fill="#c0392b" transform="rotate(-20 32 18)"/>
+        <ellipse cx="44" cy="18" rx="9" ry="7" fill="#c0392b" transform="rotate(20 44 18)"/>
+        <ellipse cx="38" cy="10" rx="7" ry="5" fill="#e74c3c"/>
+        <circle cx="38" cy="14" r="4.5" fill="#a93226"/>
+        <circle cx="36" cy="12" r="1.8" fill="#f1948a" opacity="0.5"/>
+      </svg>
+      <span class="card-deco" style="top:18%;left:62%;font-size:12px;transform:rotate(15deg)">&hearts;</span>
+      <span class="card-deco" style="top:72%;left:22%;font-size:16px;transform:rotate(-12deg)">&hearts;</span>
+      <span class="card-deco" style="top:35%;right:18%;font-size:10px;transform:rotate(30deg);opacity:0.25">&hearts;</span>
+      <span class="card-deco" style="bottom:30%;left:18%;font-size:18px;transform:rotate(-8deg);opacity:0.2">&hearts;</span>
+      <h1 class="to-jen">To Jen</h1>
+      <div class="title-divider"></div>
+      <div class="seal">&hearts;</div>
+      <p class="open-hint">tap to open</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SLIDESHOW ─── -->
+<div id="slideshow">
+  <div class="slide-counter" id="slideCounter"></div>
+  <div class="slide-content" id="slideContent">
+    <div class="photo-wrap" id="photoWrap">
+      <img id="slidePhoto" alt="Kyle and Jen" draggable="false">
+    </div>
+    <p class="poem-line" id="poemLine"></p>
+  </div>
+  <div class="progress-bar" id="progressBar"></div>
+  <p class="nav-hint" id="navHint">tap anywhere to continue</p>
+</div>
+
+<script>
+(function() {
+  /* ─── Data ─── */
+  var lines = [
+    'From the moment I met you, I somehow just knew,',
+    'Life felt brighter, warmer\u2014everything new.',
+    'You turned small moments into something so real,',
+    'The kind of happiness you don\u2019t have to feel.',
+    'Then came Leo and Jasper, paws into your heart,',
+    'You loved them like family right from the start.',
+    'You became their comfort, their safe place, their home,',
+    'Now none of us ever feels alone.',
+    'Through laughs, late nights, and mornings that shine,',
+    'Every day with you feels perfectly mine.',
+    'So with our little family and my heart on the line\u2026',
+    'Will you be my Valentine? \u2764\uFE0F'
+  ];
+
+  var totalSlides = lines.length + 1;
+  var photos = [];
+  for (var i = 1; i <= 12; i++) photos.push('Photos/photo' + i + '.jpg');
+
+  /* Preload all photos */
+  photos.forEach(function(src) { var img = new Image(); img.src = src; });
+
+  /* ─── Elements ─── */
+  var cardOverlay    = document.getElementById('cardOverlay');
+  var cardEnvelope   = document.getElementById('cardEnvelope');
+  var slideshow      = document.getElementById('slideshow');
+  var slideContent   = document.getElementById('slideContent');
+  var photoWrap      = document.getElementById('photoWrap');
+  var slidePhoto     = document.getElementById('slidePhoto');
+  var poemLine       = document.getElementById('poemLine');
+  var progressBar    = document.getElementById('progressBar');
+  var slideCounter   = document.getElementById('slideCounter');
+  var navHint        = document.getElementById('navHint');
+  var particleBox    = document.getElementById('particles');
+
+  var currentSlide    = -1;
+  var isTransitioning = false;
+  var isCardOpen      = false;
+
+  /* ─── Prevent ALL rubber-banding / scroll on mobile ─── */
+  document.addEventListener('touchmove', function(e) { e.preventDefault(); }, { passive: false });
+
+  /* ─── Build progress dots ─── */
+  for (var d = 0; d < totalSlides; d++) {
+    var dot = document.createElement('span');
+    dot.className = 'dot';
+    progressBar.appendChild(dot);
+  }
+  var dots = progressBar.querySelectorAll('.dot');
+
+  /* ─── Card 3D tilt (desktop only) ─── */
+  if (window.matchMedia('(hover: hover)').matches) {
+    cardEnvelope.addEventListener('mousemove', function(e) {
+      var r = cardEnvelope.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      cardEnvelope.style.transform =
+        'perspective(800px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg)';
+    });
+    cardEnvelope.addEventListener('mouseleave', function() {
+      cardEnvelope.style.transform = '';
+    });
+  }
+
+  /* ═══════════════════════════════════════
+     CLICK ONLY — no touch event handlers.
+     touch-action: manipulation on body
+     removes the 300ms delay. This is the
+     most reliable approach for mobile.
+     ═══════════════════════════════════════ */
+
+  cardOverlay.addEventListener('click', function(e) {
+    e.stopPropagation();
+    openCard();
+  });
+
+  slideshow.addEventListener('click', function() {
+    advance();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (!isCardOpen) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); }
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); advance(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goBack(); }
+  });
+
+  function openCard() {
+    if (isCardOpen) return;
+    isCardOpen = true;
+    cardOverlay.classList.add('opening');
+    burstParticles(35);
+    setTimeout(function() {
+      cardOverlay.style.display = 'none';
+      slideshow.classList.add('visible');
+      goToSlide(0);
+    }, 500);
+  }
+
+  function advance() {
+    if (isTransitioning) return;
+    if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+  }
+
+  function goBack() {
+    if (isTransitioning) return;
+    if (currentSlide > 0) goToSlide(currentSlide - 1);
+  }
+
+  function goToSlide(n) {
+    if (n === currentSlide || isTransitioning) return;
+    isTransitioning = true;
+    slideContent.classList.add('fade-out');
+
+    setTimeout(function() {
+      currentSlide = n;
+
+      if (n < 12) {
+        photoWrap.style.display = '';
+        slidePhoto.src = photos[n];
+        poemLine.textContent = lines[n];
+        poemLine.className = (n === 11) ? 'poem-line valentine-line' : 'poem-line';
+        slideCounter.textContent = (n + 1) + ' / 12';
+        navHint.textContent = 'tap to continue';
+      } else {
+        photoWrap.style.display = 'none';
+        poemLine.className = 'poem-line';
+        poemLine.innerHTML =
+          '<span class="finale-wrap">' +
+            '<span class="finale-text">Love, Kyle</span><br>' +
+            '<span class="finale-sub">Happy Valentine\u2019s Day \u2764\uFE0F</span>' +
+          '</span>';
+        slideCounter.textContent = '';
+        navHint.textContent = '';
+        burstParticles(50);
+      }
+
+      updateDots();
+      slideContent.classList.remove('fade-out');
+      isTransitioning = false;
+    }, 380);
+  }
+
+  function updateDots() {
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].className = 'dot';
+      if (i < currentSlide) dots[i].classList.add('past');
+      if (i === currentSlide) dots[i].classList.add('active');
+    }
+  }
+
+  /* ═══════════════════════════════
+     PARTICLES — all in #particles
+     container, capped count, gentle
+     rate so mobile stays responsive.
+     ═══════════════════════════════ */
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  var MAX_PARTICLES = isMobile ? 20 : 45;
+  var heartColors = ['#c0392b','#e74c3c','#f8c8dc','#ff6b81','#d4a574'];
+  var petalColors = ['#e74c3c','#c0392b','#f8c8dc','#e88ca5','#ff6b81'];
+
+  function particleCount() {
+    return particleBox.childElementCount;
+  }
+
+  function spawnHeart() {
+    if (reducedMotion || particleCount() >= MAX_PARTICLES) return;
+    var el = document.createElement('span');
+    el.className = 'heart-particle';
+    el.textContent = '\u2665';
+    var c = heartColors[Math.floor(Math.random() * heartColors.length)];
+    var s = 10 + Math.random() * 18;
+    var dur = 7 + Math.random() * 7;
+    var sw = -35 + Math.random() * 70;
+    var op = 0.2 + Math.random() * 0.3;
+    el.style.cssText =
+      'left:' + (Math.random() * 96 + 2) + '%;' +
+      'font-size:' + s + 'px;color:' + c + ';' +
+      '--h-sw:' + sw + 'px;--h-op:' + op + ';' +
+      'animation-duration:' + dur + 's;';
+    particleBox.appendChild(el);
+    setTimeout(function() { if (el.parentNode) el.remove(); }, dur * 1000);
+  }
+
+  function spawnPetal() {
+    if (reducedMotion || particleCount() >= MAX_PARTICLES) return;
+    var el = document.createElement('div');
+    el.className = 'petal-particle';
+    var c = petalColors[Math.floor(Math.random() * petalColors.length)];
+    var s = 6 + Math.random() * 9;
+    var dur = 6 + Math.random() * 6;
+    var sw1 = -40 + Math.random() * 80;
+    var sw2 = -25 + Math.random() * 50;
+    el.style.cssText =
+      'left:' + (Math.random() * 96 + 2) + '%;' +
+      'width:' + s + 'px;height:' + s + 'px;background:' + c + ';' +
+      '--p-sw:' + sw1 + 'px;--p-sw2:' + sw2 + 'px;' +
+      'animation-duration:' + dur + 's;';
+    particleBox.appendChild(el);
+    setTimeout(function() { if (el.parentNode) el.remove(); }, dur * 1000);
+  }
+
+  function spawnSparkle() {
+    if (reducedMotion || particleCount() >= MAX_PARTICLES) return;
+    var el = document.createElement('div');
+    el.className = 'sparkle-particle';
+    var dur = 1.5 + Math.random() * 2;
+    el.style.cssText =
+      'left:' + (Math.random() * 96 + 2) + '%;' +
+      'top:' + (Math.random() * 96 + 2) + '%;' +
+      'animation-duration:' + dur + 's;';
+    particleBox.appendChild(el);
+    setTimeout(function() { if (el.parentNode) el.remove(); }, dur * 1000);
+  }
+
+  function burstParticles(n) {
+    for (var i = 0; i < n; i++) {
+      (function(idx) {
+        setTimeout(function() { spawnHeart(); spawnPetal(); }, idx * 50);
+      })(i);
+    }
+  }
+
+  if (!reducedMotion) {
+    var heartRate   = isMobile ? 1200 : 700;
+    var petalRate   = isMobile ? 1400 : 800;
+    var sparkleRate = isMobile ? 1800 : 900;
+
+    /* Initial batch */
+    for (var j = 0; j < 6; j++) setTimeout(spawnHeart, j * 250);
+    for (var k = 0; k < 5; k++) setTimeout(spawnPetal, k * 300);
+
+    setInterval(spawnHeart, heartRate);
+    setInterval(spawnPetal, petalRate);
+    setInterval(spawnSparkle, sparkleRate);
+  }
+})();
+</script>
+</body>
+</html>
